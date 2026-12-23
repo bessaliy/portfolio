@@ -1,5 +1,40 @@
 import type { Project } from './project_type';
 
+import bigTripCover from '../img/screenshots/big-trip-portfolio-images/cover.webp';
+import bigTripGallery01 from '../img/screenshots/big-trip-portfolio-images/gallery-01-past-events.webp';
+import bigTripGallery02 from '../img/screenshots/big-trip-portfolio-images/gallery-02-price-sort.webp';
+import bigTripGallery03 from '../img/screenshots/big-trip-portfolio-images/gallery-03-new-booking.webp';
+import bigTripGallery04 from '../img/screenshots/big-trip-portfolio-images/gallery-04-event-types.webp';
+import bigTripGallery05 from '../img/screenshots/big-trip-portfolio-images/gallery-05-edit-booking.webp';
+
+import escapeRoomCover from '../img/screenshots/escape-room-portfolio-images/cover.webp';
+import escapeRoomGallery01 from '../img/screenshots/escape-room-portfolio-images/gallery-01-login.webp';
+import escapeRoomGallery02 from '../img/screenshots/escape-room-portfolio-images/gallery-02-filters.webp';
+import escapeRoomGallery03 from '../img/screenshots/escape-room-portfolio-images/gallery-03-authorized.webp';
+import escapeRoomGallery04 from '../img/screenshots/escape-room-portfolio-images/gallery-04-quest.webp';
+import escapeRoomGallery05 from '../img/screenshots/escape-room-portfolio-images/gallery-05-booking.webp';
+
+import kekstagramCover from '../img/screenshots/kekstagram-portfolio-images/cover.webp';
+import kekstagramGallery01 from '../img/screenshots/kekstagram-portfolio-images/gallery-01-discussed.webp';
+import kekstagramGallery02 from '../img/screenshots/kekstagram-portfolio-images/gallery-02-random.webp';
+import kekstagramGallery03 from '../img/screenshots/kekstagram-portfolio-images/gallery-03-photo-comments.webp';
+import kekstagramGallery04 from '../img/screenshots/kekstagram-portfolio-images/gallery-04-comment-form.webp';
+import kekstagramGallery05 from '../img/screenshots/kekstagram-portfolio-images/gallery-05-more-comments.webp';
+
+import sedonaCover from '../img/screenshots/sedona-portfolio-images/cover.webp';
+import sedonaGallery01 from '../img/screenshots/sedona-portfolio-images/gallery-01-advantages.webp';
+import sedonaGallery02 from '../img/screenshots/sedona-portfolio-images/gallery-02-booking-subscribe.webp';
+import sedonaGallery03 from '../img/screenshots/sedona-portfolio-images/gallery-03-search-modal.webp';
+import sedonaGallery04 from '../img/screenshots/sedona-portfolio-images/gallery-04-catalog-filters.webp';
+import sedonaGallery05 from '../img/screenshots/sedona-portfolio-images/gallery-05-hotel-cards.webp';
+
+import sixCitiesCover from '../img/screenshots/six-cities-portfolio-images/cover.webp';
+import sixCitiesGallery01 from '../img/screenshots/six-cities-portfolio-images/gallery-01-login.webp';
+import sixCitiesGallery02 from '../img/screenshots/six-cities-portfolio-images/gallery-02-authorized-home.webp';
+import sixCitiesGallery03 from '../img/screenshots/six-cities-portfolio-images/gallery-03-sorting.webp';
+import sixCitiesGallery04 from '../img/screenshots/six-cities-portfolio-images/gallery-04-offer-details.webp';
+import sixCitiesGallery05 from '../img/screenshots/six-cities-portfolio-images/gallery-05-reviews-form.webp';
+
 export const Projects: Project[] = [
     {
         id: 'sedona',
@@ -10,8 +45,14 @@ export const Projects: Project[] = [
 
         stack: ['HTML', 'CSS'],
 
-        coverImage: '',
-        galleryImages: ['',''],
+        coverImage: sedonaCover,
+        galleryImages: [
+            sedonaGallery01,
+            sedonaGallery02,
+            sedonaGallery03,
+            sedonaGallery04,
+            sedonaGallery05,
+        ],
 
         githubUrl: 'https://github.com/bessaliy/2650337-sedona-2',
         liveUrl: 'https://bessaliy.github.io/2650337-sedona-2/',
@@ -61,8 +102,14 @@ export const Projects: Project[] = [
 
         stack: ['HTML', 'CSS', 'JavaScript'],
 
-        coverImage: '',
-        galleryImages: ['',''],
+        coverImage: kekstagramCover,
+        galleryImages: [
+            kekstagramGallery01,
+            kekstagramGallery02,
+            kekstagramGallery03,
+            kekstagramGallery04,
+            kekstagramGallery05,
+        ],
 
         githubUrl: 'https://github.com/bessaliy/2650337-kekstagram-2',
         liveUrl: 'https://bessaliy.github.io/2650337-kekstagram-2/',
@@ -112,8 +159,14 @@ export const Projects: Project[] = [
 
         stack: ['HTML', 'CSS', 'JavaScript'],
 
-        coverImage: '',
-        galleryImages: ['',''],
+        coverImage: bigTripCover,
+        galleryImages: [
+            bigTripGallery01,
+            bigTripGallery02,
+            bigTripGallery03,
+            bigTripGallery04,
+            bigTripGallery05,
+        ],
 
         githubUrl: 'https://github.com/bessaliy/2650337-big-trip-2',
         liveUrl: 'https://htmlacademy-ecmascript.github.io/2650337-big-trip-2/17/',
@@ -165,8 +218,14 @@ export const Projects: Project[] = [
 
         stack: ['React', 'Redux', 'Jest', 'TypeScript'],
 
-        coverImage: '',
-        galleryImages: ['',''],
+        coverImage: sixCitiesCover,
+        galleryImages: [
+            sixCitiesGallery01,
+            sixCitiesGallery02,
+            sixCitiesGallery03,
+            sixCitiesGallery04,
+            sixCitiesGallery05,
+        ],
 
         githubUrl: 'https://github.com/bessaliy/2650337-six-cities-3',
         liveUrl: 'https://six-cities-vert-omega.vercel.app/',
@@ -219,8 +278,14 @@ export const Projects: Project[] = [
 
         stack: ['React', 'Redux', 'TypeScript'],
 
-        coverImage: '',
-        galleryImages: ['',''],
+        coverImage: escapeRoomCover,
+        galleryImages: [
+            escapeRoomGallery01,
+            escapeRoomGallery02,
+            escapeRoomGallery03,
+            escapeRoomGallery04,
+            escapeRoomGallery05,
+        ],
 
         githubUrl: 'https://github.com/bessaliy/escape-room',
         liveUrl: 'https://escape-room-lovat.vercel.app/',
@@ -273,7 +338,7 @@ export const Projects: Project[] = [
         stack: ['React', 'Next.js', 'Figma', 'CSS', 'TypeScript'],
 
         coverImage: '',
-        galleryImages: ['',''],
+        galleryImages: [],
 
         githubUrl: '',
         liveUrl: '',
