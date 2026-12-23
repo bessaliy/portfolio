@@ -342,6 +342,17 @@ body {
 .project-picture {
     flex-shrink: 0;
     position: relative;
+    width: 540px;
+    max-width: 45%;
+}
+
+.project-image,
+.project-preview-image,
+.project-screenshot-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
 
 .project-additional-info {
@@ -1283,10 +1294,6 @@ body {
     padding-top: 28px;
 }
 
-.project-preview-image {
-    width: 100%;
-}
-
 .project-note {
     position: absolute;
     right: 24px;
@@ -1352,15 +1359,178 @@ body {
     position: absolute;
     top: -20px;
     left: -7px;
+    z-index: 10;
 }
 
 .project-screenshot-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.project-screenshot-list::-webkit-scrollbar {
+    display: none;
+}
+
+.project-screenshot-item {
+    flex: 0 0 calc((100% - 28px) / 3);
+    min-width: 320px;
+    scroll-snap-align: start;
+}
+
+.project-screenshot-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.project-screenshot-button:hover .project-screenshot-image,
+.project-screenshot-button:focus-visible .project-screenshot-image {
+    transform: translateY(-4px);
+    filter: brightness(1.04);
+}
+
+.project-screenshots:has(.project-screenshots-title:hover) .project-screenshot-image {
+    transform: none;
+    filter: none;
+}
+
+.project-screenshot-button:focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 4px;
+}
+
+.project-screenshot-image {
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .project-screenshot-next {
     display: none;
+}
+
+.gallery-scroll-button {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    min-height: 44px;
+    padding: 8px 16px;
+    color: var(--color-accent-light);
+    font-family: var(--font-plain), monospace;
+    font-size: 24px;
+    line-height: 1;
+    background-image: url("../img/svg/button-background.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.gallery-scroll-button:hover,
+.gallery-scroll-button:focus-visible {
+    color: var(--color-accent-dark);
+}
+
+.gallery-scroll-button:focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 4px;
+}
+
+.gallery-scroll-button-prev {
+    left: -12px;
+}
+
+.gallery-scroll-button-next {
+    right: -12px;
+}
+
+.screenshot-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background-color: rgba(2, 8, 18, 0.86);
+}
+
+.screenshot-modal-image {
+    display: block;
+    max-width: min(1180px, 92vw);
+    max-height: 86vh;
+    object-fit: contain;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.screenshot-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    min-height: 52px;
+    padding: 0;
+    border: 1px solid var(--color-accent-light);
+    border-radius: 6px;
+    color: var(--color-accent-light);
+    font-family: var(--font-plain), monospace;
+    font-size: 38px;
+    line-height: 1;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.screenshot-modal-close:hover,
+.screenshot-modal-close:focus-visible {
+    color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+}
+
+.screenshot-modal-arrow {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    min-height: 52px;
+    padding: 8px 16px;
+    color: var(--color-accent-light);
+    font-family: var(--font-plain), monospace;
+    font-size: 30px;
+    line-height: 1;
+    background-image: url("../img/svg/button-background.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.screenshot-modal-arrow:hover,
+.screenshot-modal-arrow:focus-visible {
+    color: var(--color-accent-dark);
+}
+
+.screenshot-modal-arrow-prev {
+    left: 24px;
+}
+
+.screenshot-modal-arrow-next {
+    right: 24px;
 }
 
 .project-summary {
@@ -1523,7 +1693,12 @@ body {
     }
 
     .project-preview {
-        display: none;
+        display: block;
+        width: 100%;
+        flex: none;
+        order: 1;
+        padding-top: 0;
+        margin-bottom: 18px;
     }
 
     .project-note {
@@ -1550,16 +1725,6 @@ body {
         line-height: 20px;
     }
 
-    .project-details .project-info-card:first-child::before {
-        content: "";
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        background-image: url("../img/projects/sedona/sedona-main-img.png");
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
-    }
-
     .project-screenshots {
         padding: 0px;
         margin-bottom: 18px;
@@ -1575,26 +1740,57 @@ body {
     }
 
     .project-screenshot-list {
-        display: block;
+        gap: 10px;
+        padding-top: 48px;
     }
 
-    .project-screenshot-item:not(:first-child) {
-        display: none;
+    .project-screenshot-item {
+        flex-basis: 88%;
+        min-width: 0;
     }
 
-    .project-screenshot-next {
-        position: absolute;
-        bottom: 103px;
+    .gallery-scroll-button {
+        top: auto;
+        bottom: 82px;
+        width: 52px;
+        min-height: 40px;
+        font-size: 22px;
+        transform: none;
+    }
+
+    .gallery-scroll-button-prev {
+        left: -16px;
+    }
+
+    .gallery-scroll-button-next {
         right: -16px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 58px;
+    }
+
+    .screenshot-modal {
+        padding: 18px;
+    }
+
+    .screenshot-modal-close {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        min-height: 44px;
+        font-size: 30px;
+    }
+
+    .screenshot-modal-arrow {
+        width: 48px;
         min-height: 42px;
-        margin-left: auto;
-        padding: 8px 16px;
+        padding: 8px 12px;
         font-size: 24px;
-        line-height: 1;
+    }
+
+    .screenshot-modal-arrow-prev {
+        left: 12px;
+    }
+
+    .screenshot-modal-arrow-next {
+        right: 12px;
     }
 
     .project-summary {
@@ -1736,6 +1932,7 @@ body {
     .project-picture {
         order: 2;
         width: 100%;
+        max-width: none;
     }
 
     .project-number {

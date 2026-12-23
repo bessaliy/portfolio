@@ -1,9 +1,9 @@
-import type {ReactElement} from "react";
+import {type ReactElement, useEffect, useRef, useState} from "react";
 import {Link, useParams} from "react-router-dom";
 
 import {AppRoute, projectCategoryName} from "../../const.ts";
 import {Projects} from "../../data/project_data.ts";
-import sedonaImage from "../../img/projects/sedona/sedona-main-img.png";
+import fallbackProjectImage from "../../img/projects/sedona/sedona-main-img.png";
 
 const techStackClassName = {
     HTML: 'html',
@@ -30,7 +30,64 @@ function renderParagraphs(text: string): ReactElement[] {
 
 function ProjectPage(): ReactElement {
     const {id} = useParams();
+    const [activeScreenshotIndex, setActiveScreenshotIndex] = useState<number | null>(null);
+    const [canScrollScreenshotsBack, setCanScrollScreenshotsBack] = useState(false);
+    const [canScrollScreenshotsForward, setCanScrollScreenshotsForward] = useState(false);
+    const screenshotListRef = useRef<HTMLUListElement>(null);
     const project = Projects.find((item) => item.id === id);
+    const coverImage = project?.coverImage || project?.galleryImages[0] || fallbackProjectImage;
+    const galleryImages = project?.galleryImages.filter(Boolean) ?? [];
+    const screenshots = galleryImages.length > 0 ? galleryImages : [coverImage];
+    const activeScreenshot = activeScreenshotIndex === null ? null : screenshots[activeScreenshotIndex];
+
+    const updateScreenshotScrollState = () => {
+        const screenshotList = screenshotListRef.current;
+
+        if (!screenshotList) {
+            return;
+        }
+
+        const maxScrollLeft = screenshotList.scrollWidth - screenshotList.clientWidth;
+
+        setCanScrollScreenshotsBack(screenshotList.scrollLeft > 1);
+        setCanScrollScreenshotsForward(screenshotList.scrollLeft < maxScrollLeft - 1);
+    };
+
+    useEffect(() => {
+        if (activeScreenshotIndex === null) {
+            return;
+        }
+
+        const handleEscapeKey = (evt: KeyboardEvent) => {
+            if (evt.key === 'Escape') {
+                setActiveScreenshotIndex(null);
+            }
+        };
+
+        document.addEventListener('keydown', handleEscapeKey);
+
+        return () => {
+            document.removeEventListener('keydown', handleEscapeKey);
+        };
+    }, [activeScreenshotIndex]);
+
+    useEffect(() => {
+        updateScreenshotScrollState();
+
+        const screenshotList = screenshotListRef.current;
+
+        if (!screenshotList) {
+            return;
+        }
+
+        screenshotList.addEventListener('scroll', updateScreenshotScrollState);
+        window.addEventListener('resize', updateScreenshotScrollState);
+
+        return () => {
+            screenshotList.removeEventListener('scroll', updateScreenshotScrollState);
+            window.removeEventListener('resize', updateScreenshotScrollState);
+        };
+    }, [screenshots.length]);
 
     if (!project) {
         return (
@@ -45,6 +102,40 @@ function ProjectPage(): ReactElement {
 
     const currentProjectIndex = Projects.findIndex((item) => item.id === project.id);
     const nextProject = Projects[(currentProjectIndex + 1) % Projects.length];
+
+    const handleGalleryScrollBackClick = () => {
+        screenshotListRef.current?.scrollBy({
+            left: -screenshotListRef.current.clientWidth,
+            behavior: 'smooth',
+        });
+    };
+
+    const handleGalleryScrollForwardClick = () => {
+        screenshotListRef.current?.scrollBy({
+            left: screenshotListRef.current.clientWidth,
+            behavior: 'smooth',
+        });
+    };
+
+    const handlePreviousScreenshotClick = () => {
+        setActiveScreenshotIndex((currentIndex) => {
+            if (currentIndex === null) {
+                return null;
+            }
+
+            return currentIndex === 0 ? screenshots.length - 1 : currentIndex - 1;
+        });
+    };
+
+    const handleNextScreenshotClick = () => {
+        setActiveScreenshotIndex((currentIndex) => {
+            if (currentIndex === null) {
+                return null;
+            }
+
+            return currentIndex === screenshots.length - 1 ? 0 : currentIndex + 1;
+        });
+    };
 
     return (
         <main className="main-container project-page">
@@ -92,8 +183,8 @@ function ProjectPage(): ReactElement {
 
                 <div className="project-preview">
                     <img
-                        src={sedonaImage}
-                        alt="Sedona website preview"
+                        src={coverImage}
+                        alt={`${project.title} preview`}
                         className="project-preview-image"
                     />
                     <p className="project-note">{project.note}</p>
@@ -114,37 +205,96 @@ function ProjectPage(): ReactElement {
 
             <section className="project-screenshots project-content-section">
                 <h2 className="content-header project-screenshots-title">Screenshots</h2>
-                <ul className="project-screenshot-list">
-                    <li className="project-screenshot-item">
-                        <img
-                            src={sedonaImage}
-                            alt="Sedona homepage screenshot"
-                            className="project-screenshot-image"
-                        />
-                    </li>
-                    <li className="project-screenshot-item">
-                        <img
-                            src={sedonaImage}
-                            alt="Sedona modal screenshot"
-                            className="project-screenshot-image"
-                        />
-                    </li>
-                    <li className="project-screenshot-item">
-                        <img
-                            src={sedonaImage}
-                            alt="Sedona catalog screenshot"
-                            className="project-screenshot-image"
-                        />
-                    </li>
+                <ul className="project-screenshot-list" ref={screenshotListRef}>
+                    {screenshots.map((image, index) => (
+                        <li className="project-screenshot-item" key={image}>
+                            <button
+                                className="project-screenshot-button"
+                                type="button"
+                                onClick={() => setActiveScreenshotIndex(index)}
+                                aria-label={`Open ${project.title} screenshot ${index + 1}`}
+                            >
+                                <img
+                                    src={image}
+                                    alt={`${project.title} screenshot ${index + 1}`}
+                                    className="project-screenshot-image"
+                                />
+                            </button>
+                        </li>
+                    ))}
                 </ul>
-                <button
-                    className="button-regular project-screenshot-next"
-                    type="button"
-                    aria-label="Show next screenshot"
-                >
-                    &rarr;
-                </button>
+                {canScrollScreenshotsBack && (
+                    <button
+                        className="gallery-scroll-button gallery-scroll-button-prev"
+                        type="button"
+                        aria-label="Show previous screenshots"
+                        onClick={handleGalleryScrollBackClick}
+                    >
+                        &larr;
+                    </button>
+                )}
+                {canScrollScreenshotsForward && (
+                    <button
+                        className="gallery-scroll-button gallery-scroll-button-next"
+                        type="button"
+                        aria-label="Show next screenshots"
+                        onClick={handleGalleryScrollForwardClick}
+                    >
+                        &rarr;
+                    </button>
+                )}
             </section>
+
+            {activeScreenshot && (
+                <div
+                    className="screenshot-modal"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`${project.title} screenshot preview`}
+                    onClick={() => setActiveScreenshotIndex(null)}
+                >
+                    {screenshots.length > 1 && (
+                        <button
+                            className="screenshot-modal-arrow screenshot-modal-arrow-prev"
+                            type="button"
+                            aria-label="Show previous screenshot"
+                            onClick={(evt) => {
+                                evt.stopPropagation();
+                                handlePreviousScreenshotClick();
+                            }}
+                        >
+                            &larr;
+                        </button>
+                    )}
+                    <button
+                        className="screenshot-modal-close"
+                        type="button"
+                        aria-label="Close screenshot preview"
+                        onClick={() => setActiveScreenshotIndex(null)}
+                    >
+                        &times;
+                    </button>
+                    <img
+                        src={activeScreenshot}
+                        alt={`${project.title} enlarged screenshot`}
+                        className="screenshot-modal-image"
+                        onClick={(evt) => evt.stopPropagation()}
+                    />
+                    {screenshots.length > 1 && (
+                        <button
+                            className="screenshot-modal-arrow screenshot-modal-arrow-next"
+                            type="button"
+                            aria-label="Show next screenshot"
+                            onClick={(evt) => {
+                                evt.stopPropagation();
+                                handleNextScreenshotClick();
+                            }}
+                        >
+                            &rarr;
+                        </button>
+                    )}
+                </div>
+            )}
 
             <section className="project-summary">
                 <article className="lessons-learned-card project-content-section card-stack card card-dark">

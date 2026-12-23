@@ -1,8 +1,8 @@
 import type {Project} from "../../data/project_type.ts";
 import type {ReactElement} from "react";
-import sedonaImage from "../../img/projects/sedona/sedona-main-img.png";
 import {projectDifficultyName, projectCategoryName} from "../../const.ts";
 import {Link} from "react-router-dom";
+import fallbackProjectImage from "../../img/projects/sedona/sedona-main-img.png";
 
 type ProjectCardProps = {
     project: Project;
@@ -10,6 +10,8 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({project, index}: ProjectCardProps): ReactElement {
+    const coverImage = project.coverImage || project.galleryImages[0] || fallbackProjectImage;
+
     return (
         <li className="project-item">
             <div className="project-picture">
@@ -17,7 +19,7 @@ function ProjectCard({project, index}: ProjectCardProps): ReactElement {
                     {String(index + 1).padStart(2, '0')}
                 </span>
                 <img
-                    src={sedonaImage}
+                    src={coverImage}
                     alt={`${project.title} main picture`}
                     className="project-image"
                 />
