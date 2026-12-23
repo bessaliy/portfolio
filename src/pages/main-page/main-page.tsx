@@ -165,10 +165,10 @@ function MainPage() {
                     <ul className="contact-list">
                         <li className="text icon-list-item contact-list-item contact-mail">
                             <a
-                                href="mailto:bessy8295@gmail.com?subject=Let's work!"
+                                href="mailto:bessaliy@proton.me?subject=Let's work!"
                                 className="contact-list-link"
                             >
-                                bessy8295@gmail.com
+                                Send me an e-mail
                             </a>
                         </li>
                         <li className="text icon-list-item contact-list-item contact-telegram">
@@ -178,7 +178,7 @@ function MainPage() {
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                t.me/me_raccoon
+                                Telegram
                             </a>
                         </li>
                         <li className="text icon-list-item contact-list-item contact-location">
